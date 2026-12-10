@@ -1,0 +1,733 @@
+{
+  "criteria": [
+    {
+      "id": "AC-001-01",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "유효한 시설 코드와 고장 내용을 입력하면 요청 ID를 발급하고 접수 대기 상태로 한 건 저장한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-02",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "동일 직원이 동일 시설에 종료되지 않은 요청을 보유한 경우 신규 요청을 저장하지 않고 기존 요청을 안내한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-03",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "직원은 수리 요청 등록과 본인 요청의 조회, 접수 대기 상태 수정 및 취소만 할 수 있다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-04",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "목록 화면에서 직원에게 신규 등록 버튼을 제공한다. 등록 화면에는 시설 코드 선택란과 고장 내용 입력란을 표시하고, 입력 항목은 시설 코드와 고장 내용으로 한다. 사용자는 필수 항목을 입력하고 등록 버튼을 눌러 제출한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-05",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-06",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-07",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 등록 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-08",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "필수 입력값 누락 또는 허용되지 않는 값 입력 시 저장하지 않고 오류 입력 항목을 반환하며, 사용자에게 입력값 확인을 안내하고 유효한 값으로 수정해 다시 제출할 수 있게 한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-09",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "시설 코드는 문자열 최대 30자이며 고장 내용은 공백 제외 1~500자다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-10",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "중복 등록 시 기존 요청을 유지하고 신규 요청을 저장하지 않으며, 해당 직원에게 기존 요청 ID를 반환한다. 기존 요청 상세 화면에서 진행 상태를 확인하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-11",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-12",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-01",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "본인이 등록한 접수 대기 요청의 고장 내용만 수정할 수 있다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-02",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "수정 성공 시 고장 내용과 최종 변경 시각을 저장하며 시설 코드, 요청자 계정 ID, 생성 시각 및 요청 상태는 유지한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-03",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "직원은 본인 요청의 등록·조회와 접수 대기 상태 수정·취소만 할 수 있다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-04",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-05",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-06",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 수정 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-07",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "필수 입력값 누락 또는 허용되지 않는 값 입력 시 저장하지 않고 오류 입력 항목을 반환하며, 사용자에게 입력값 확인을 안내하고 유효한 값으로 수정해 다시 제출할 수 있게 한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-08",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "고장 내용은 공백 제외 1~500자다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-09",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "요청 상태가 수정 작업을 허용하지 않으면 수정을 거부하고 기존 데이터와 상태를 유지한다. 동시 요청에도 같은 상태 규칙을 적용하고, 현재 상태에서 작업할 수 없다는 안내와 상세 화면 재조회 방법을 제공한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-10",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 조회 또는 변경을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-11",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-12",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "취소 완료와 수리 완료 상태에서는 이후 수정 및 상태 변경을 허용하지 않는다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-13",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-01",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "본인이 등록한 접수 대기 요청만 취소 완료 상태로 변경한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-02",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "취소 완료 상태와 종료 시각을 함께 저장하며 요청을 즉시 삭제하지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-03",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "직원은 본인 요청의 등록·조회와 접수 대기 상태 수정·취소만 할 수 있다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-04",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-05",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-06",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 취소 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-07",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "요청 상태가 취소 작업을 허용하지 않으면 취소를 거부하고 기존 데이터와 상태를 유지한다. 동시 요청에도 같은 상태 규칙을 적용하고, 현재 상태에서 작업할 수 없다는 안내와 상세 화면 재조회 방법을 제공한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-08",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 조회 또는 변경을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-09",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-10",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "취소 완료와 수리 완료 상태에서는 이후 수정 및 상태 변경을 허용하지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-11",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-01",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "시설 관리자만 접수 대기 요청에 활성 상태인 수리 기술자 한 명을 배정할 수 있다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-02",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "담당 기술자 계정 ID와 배정 완료 상태를 함께 저장하고 이미 배정된 요청에는 중복 배정을 허용하지 않는다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-03",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "시설 관리자는 전체 수리 요청 조회와 접수 대기 요청 담당자 배정만 할 수 있으며, 배정은 활성 상태인 수리 기술자 한 명으로 제한된다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-04",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-05",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-06",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 배정 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-07",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "필수 입력값 누락 또는 허용되지 않는 값 입력 시 저장하지 않고 오류 입력 항목을 반환하며, 사용자에게 입력값 확인을 안내하고 유효한 값으로 수정해 다시 제출할 수 있게 한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-08",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "요청 상태가 작업을 허용하지 않으면 배정을 거부하고 기존 데이터와 상태를 유지한다. 동시 요청에도 같은 상태 규칙을 적용하고, 현재 상태에서 작업할 수 없다는 안내와 상세 화면 재조회 방법을 제공한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-09",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 배정을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-10",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-11",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "취소 완료와 수리 완료 상태에서는 이후 수정 및 상태 변경을 허용하지 않는다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-12",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-01",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "해당 요청에 배정된 수리 기술자만 배정 완료 상태의 요청에서 작업 시작을 수행할 수 있다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-02",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "수리 중 상태와 작업 시작 시각을 함께 저장하며 이미 수리 중인 요청은 다시 시작하지 않는다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-03",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "수리 기술자는 본인에게 배정된 요청의 조회, 작업 시작 및 완료 등록만 할 수 있으며, 작업 시작은 배정 완료 상태에서만 가능하다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-04",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-05",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-06",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 작업 시작 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-07",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "요청 상태가 작업 시작을 허용하지 않으면 작업 시작을 거부하고 기존 데이터와 상태를 유지한다. 동시 요청에도 같은 상태 규칙을 적용하고, 현재 상태에서 작업할 수 없다는 안내와 상세 화면 재조회 방법을 제공한다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-08",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 조회 또는 변경을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-09",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-10",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "취소 완료와 수리 완료 상태에서는 이후 수정 및 상태 변경을 허용하지 않는다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-11",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-01",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "해당 요청에 배정된 수리 기술자만 수리 중 상태에서 필수 수리 결과를 입력하여 완료 처리할 수 있다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-02",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "수리 결과, 수리 완료 상태, 종료 시각을 함께 저장하며 완료된 요청은 다시 완료 처리할 수 없다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-03",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "수리 기술자는 본인에게 배정된 요청의 조회, 작업 시작 및 완료 등록만 할 수 있으며, 완료 등록은 수리 중 상태에서만 가능하다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-04",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-05",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-06",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청에 대한 완료 등록 시도는 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-07",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "필수 입력값 누락 또는 허용되지 않는 값 입력 시 저장하지 않고 오류 입력 항목을 반환하며, 사용자에게 입력값 확인을 안내하고 유효한 값으로 수정해 다시 제출할 수 있게 한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-08",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "수리 결과는 공백 제외 1~1000자로 입력한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-09",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "요청 상태가 작업을 허용하지 않으면 완료 등록을 거부하고 기존 데이터와 상태를 유지한다. 동시 요청에도 같은 상태 규칙을 적용하고, 현재 상태에서 작업할 수 없다는 안내와 상세 화면 재조회 방법을 제공한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-10",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 완료 등록을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-11",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "모든 변경 성공 시 서버가 최종 변경 시각을 갱신한다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-12",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "취소 완료와 수리 완료 상태에서는 이후 수정 및 상태 변경을 허용하지 않는다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-13",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "데이터베이스 저장 오류 시 트랜잭션을 롤백하여 이전 확정 상태를 유지하고, 저장 실패 및 재시도 안내를 제공한다. 목록 또는 상세 화면을 새로 조회한 후 필요한 작업을 다시 시도할 수 있다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-01",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "직원은 본인 요청만, 시설 관리자는 전체 요청을, 수리 기술자는 본인에게 배정된 요청만 목록과 상세 화면에서 조회할 수 있다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-02",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "목록은 생성 시각 내림차순, 동일 시각이면 요청 ID 내림차순으로 정렬하고 상세 화면에는 저장된 요청 상태와 배정 및 수리 결과 정보를 표시한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-03",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "목록 화면에는 요청 ID, 시설 코드, 요청 상태, 생성 시각을 표시한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-04",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "사용자가 목록에서 요청을 선택하면 해당 요청의 상세 화면으로 이동한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-05",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "상세 화면에는 요청 ID, 시설 코드, 고장 내용, 요청 상태, 요청자·담당 기술자 계정 ID, 생성·최종 변경·작업 시작 시각, 수리 결과 및 종료 시각을 표시한다. 아직 값이 없는 항목은 미등록으로 표시하고 역할 및 상태에서 허용된 버튼만 표시한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-06",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "모든 기능은 사내 OIDC 로그인이 필수다. 서버는 모든 API에서 인증, 역할, 요청별 접근 권한 및 상태를 검증하며 클라이언트가 전달한 요청자 ID나 역할을 신뢰하지 않는다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-07",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "미로그인 또는 유효하지 않은 액세스 토큰이면 API 요청을 거부하고 데이터를 변경하거나 반환하지 않으며, 사내 계정 로그인 안내와 OIDC 로그인 또는 재로그인 방법을 제공한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-08",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "허용되지 않은 역할 또는 접근 권한이 없는 요청 조회 시도를 거부하고 대상 요청 정보를 반환하거나 변경하지 않으며, 접근 권한이 없다는 안내와 권한이 허용된 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-007-09",
+      "feature_id": "FEAT-007",
+      "kind": "정상",
+      "condition": "요청 ID에 해당하는 내역이 없거나 보관 기간 만료로 삭제된 경우 조회 또는 변경을 중단하고 데이터를 생성하거나 변경하지 않으며, 요청을 찾을 수 없다는 안내와 목록에서 조회 가능한 요청을 선택하는 복구 방법을 제공한다.",
+      "source": "release_scope.features[6].done_criteria",
+      "origin": "명시",
+      "required": true
+    }
+  ]
+}
