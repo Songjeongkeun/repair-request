@@ -1,0 +1,23 @@
+{
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "수리 요청 목록 화면",
+      "figma_url": "https://www.figma.com/design/Y69JdfjJEU0aIEao5FQoUn?node-id=2-1045"
+    },
+    {
+      "id": "SCR-002",
+      "name": "수리 요청 등록 화면",
+      "figma_url": "https://www.figma.com/design/Y69JdfjJEU0aIEao5FQoUn?node-id=2-1278"
+    },
+    {
+      "id": "SCR-003",
+      "name": "수리 요청 상세 화면",
+      "figma_url": "https://www.figma.com/design/Y69JdfjJEU0aIEao5FQoUn?node-id=2-1397"
+    }
+  ],
+  "check": {
+    "passed": true,
+    "missing": []
+  }
+}
